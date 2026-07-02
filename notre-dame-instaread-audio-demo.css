@@ -1,0 +1,297 @@
+:root {
+  --instaread: #2d343d;
+}
+
+.demo-banner {
+  position: fixed;
+  z-index: 100000;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: .75rem 1.5rem;
+  background: #ffd400;
+  color: #111;
+  border-bottom: 3px solid #111;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .22);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: .875rem;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: .02em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.demo-corner {
+  position: fixed;
+  z-index: 100001;
+  left: 1rem;
+  bottom: 1rem;
+  padding: .65rem .85rem;
+  background: #ffd400;
+  color: #111;
+  border: 3px solid #111;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: .8125rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+body {
+  padding-top: 2.85rem;
+}
+
+.instaread-player {
+  position: relative;
+  --progress: 0%;
+  width: min(100%, 686px);
+  min-height: 9.25rem;
+  margin: .2rem 0 1.75rem;
+  padding: .625rem .625rem .5rem;
+  background: #fff;
+  border-bottom: 1px solid #e4e7eb;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.player-controls-top {
+  position: absolute;
+  top: .2rem;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  transform: translateX(-50%);
+}
+
+.player-controls-top button {
+  display: grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #a9c5c2;
+  background: #fff;
+  color: #5d8580;
+  font: 400 .625rem/1 Arial, Helvetica, sans-serif;
+}
+
+.player-controls-top button:not(.speed) {
+  width: 1.5rem;
+  border-radius: 50%;
+}
+
+.player-controls-top .speed {
+  min-width: 2.4rem;
+  height: 1.3rem;
+  color: #2f4f51;
+}
+
+.timecode {
+  position: absolute;
+  top: .4rem;
+  right: .625rem;
+  color: #000;
+  font: 700 .625rem/1 Arial, Helvetica, sans-serif;
+}
+
+.player-main {
+  display: grid;
+  grid-template-columns: 3.625rem 1fr;
+  gap: .75rem;
+  align-items: center;
+  min-height: 7.5rem;
+  padding-top: 1.125rem;
+}
+
+.play-button {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--instaread);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.play-button span {
+  display: block;
+  width: 0;
+  height: 0;
+  margin-left: .25rem;
+  border-top: .7rem solid transparent;
+  border-bottom: .7rem solid transparent;
+  border-left: .95rem solid #fff;
+}
+
+.instaread-player.is-playing .play-button span {
+  width: .95rem;
+  height: 1.3rem;
+  margin-left: 0;
+  border-top: 0;
+  border-bottom: 0;
+  border-left: .3rem solid #fff;
+  border-right: .3rem solid #fff;
+}
+
+.wave-wrap {
+  position: relative;
+  min-height: 5.95rem;
+  padding: 1.05rem 5.75rem 1.625rem 0;
+}
+
+.waveform {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  height: 3.875rem;
+  overflow: hidden;
+}
+
+.waveform i {
+  display: block;
+  width: 3px;
+  min-width: 3px;
+  border-radius: 8px;
+  background: #e2e4e7;
+  transform-origin: center;
+}
+
+.waveform-progress {
+  position: absolute;
+  top: 1.05rem;
+  right: 5.75rem;
+  left: 0;
+  width: auto;
+  height: 3.875rem;
+  clip-path: inset(0 calc(100% - var(--progress)) 0 0);
+  pointer-events: none;
+}
+
+.waveform-progress i {
+  background: #2d343d;
+}
+
+.instaread-player.is-playing .waveform-progress i {
+  animation: wave-breathe .82s ease-in-out infinite;
+}
+
+.instaread-player.is-playing .waveform i {
+  animation: wave-breathe .82s ease-in-out infinite;
+}
+
+.instaread-player.is-playing .waveform i:nth-child(3n) {
+  animation-delay: -.18s;
+}
+
+.instaread-player.is-playing .waveform i:nth-child(4n) {
+  animation-delay: -.34s;
+}
+
+.instaread-player.is-playing .waveform i:nth-child(5n) {
+  animation-delay: -.52s;
+}
+
+@keyframes wave-breathe {
+  0%,
+  100% {
+    transform: scaleY(.78);
+  }
+
+  50% {
+    transform: scaleY(1.16);
+  }
+}
+
+.instaread-brand {
+  position: absolute;
+  right: 1.05rem;
+  bottom: .6rem;
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  color: #c9cdd2;
+  font: 400 .75rem/1 Arial, Helvetica, sans-serif;
+  opacity: .82;
+  white-space: nowrap;
+}
+
+.instaread-brand img {
+  width: .8125rem;
+  height: 1.125rem;
+  object-fit: contain;
+  opacity: .33;
+}
+
+@media (max-width: 40em) {
+  body {
+    padding-top: 3.7rem;
+  }
+
+  .demo-banner {
+    padding: .65rem .75rem;
+    font-size: .75rem;
+  }
+
+  .instaread-player {
+    min-height: 8rem;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .player-controls-top {
+    gap: .75rem;
+  }
+
+  .timecode {
+    top: 2.2rem;
+    right: 0;
+  }
+
+  .player-main {
+    grid-template-columns: 3rem 1fr;
+    gap: .55rem;
+    min-height: 6.5rem;
+    padding-top: 1.6rem;
+  }
+
+  .play-button {
+    width: 2.875rem;
+    height: 2.875rem;
+  }
+
+  .wave-wrap {
+    min-height: 5rem;
+    padding-right: 4.4rem;
+    padding-bottom: 1.35rem;
+  }
+
+  .waveform {
+    gap: 3px;
+    height: 3.25rem;
+  }
+
+  .waveform-progress {
+    top: 1.05rem;
+    right: 4.4rem;
+    height: 3.25rem;
+  }
+
+  .waveform i {
+    width: 2px;
+    min-width: 2px;
+  }
+
+  .instaread-brand {
+    right: .4rem;
+    bottom: .4rem;
+    font-size: .625rem;
+  }
+}
